@@ -122,3 +122,6 @@ tbody tr:hover{background:#FBF7F0}
 @media print{.grid{display:block!important}.card{break-inside:auto!important;margin-bottom:10px}tr{break-inside:avoid}}
 
 @media print{.totals-card{break-inside:avoid!important;page-break-inside:avoid!important}.totals-card h2{break-after:avoid}@page{@bottom-center{content:"صفحة " counter(page) " من " counter(pages)}}}
+
+.status-line{flex-basis:100%;margin:-8px 0 0;min-height:18px;font-size:13px;color:#F2C98A}
+.toast{display:none!important}
