@@ -404,6 +404,14 @@
 
     document.getElementById("addItem").addEventListener("click", function () {
       var res = calc.compute(clampVals(k, vals).vals);
+      var tv = Object.keys(res.totals || {}).map(function (t) { return Number(res.totals[t]) || 0; });
+      if (!tv.length || tv.every(function (x) { return x <= 0; })) {
+        toast("الكميات صفر. اكتب مساحة أكبر من صفر قبل الإضافة.");
+        var ai = main.querySelector('input[data-field="area"]');
+        if (ai) { ai.classList.add("bad"); ai.focus(); }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       state.items.push({
         id: "it" + Date.now() + Math.floor(Math.random() * 1000),
         type: k,
