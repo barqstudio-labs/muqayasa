@@ -280,9 +280,10 @@
   var toastEl = document.getElementById("toast");
 
   function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+    var sl = document.getElementById("statusLine");
+    sl.textContent = msg;
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { sl.textContent = ""; }, 2600);
   }
 
   function renderTabs() {
