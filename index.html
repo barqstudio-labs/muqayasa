@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>مقايسة — حاسبة كميات التشطيب</title>
+<meta name="description" content="احسب كميات التشطيب بدقة: محارة، دهان، بلاط، ومباني طوب. معادلات موثّقة وقابلة للتعديل، حفظ مشاريع، وتصدير مقايسة. يعمل بدون إنترنت." />
+<meta name="theme-color" content="#12263A" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta property="og:title" content="مقايسة — حاسبة كميات التشطيب" />
+<meta property="og:description" content="معادلات موثّقة لحساب كميات المحارة والدهان والبلاط والطوب، بدون إنترنت وبدون حساب." />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28"><rect x="3" y="4" width="26" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11h16M8 16h10M8 21h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <div>
+      <h1>مقايسة</h1>
+      <p class="tag">حاسبة كميات التشطيب بمعادلات موثّقة</p>
+    </div>
+  </div>
+  <div class="project-bar">
+    <label class="sr-only" for="projectName">اسم المشروع</label>
+    <input id="projectName" type="text" placeholder="اسم المشروع (مثال: شقة المعادي)" />
+    <span id="saveState" class="save-state" aria-live="polite"></span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="الأقسام"></nav>
+
+<div id="printHead" class="print-head"></div>
+<main id="main"></main>
+
+<footer class="foot">
+  <p>مقايسة — أداة حساب كميات. النتائج تقديرية: راجع المقاسات والمعادلات مع مهندس قبل الشراء.</p>
+  <p class="foot-links"><a href="#sources" data-go="sources">المصادر والمعادلات</a> · <a href="#boq" data-go="boq">المقايسة</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
