@@ -1,5 +1,5 @@
-const CACHE = "muqayasa-v1.2.3";
-const ASSETS = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icon.svg", "fonts/OFL-Cairo.txt", "LICENSE"];
+const CACHE = "muqayasa-v2.0.0";
+const ASSETS = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png", "fonts/OFL-Cairo.txt", "LICENSE"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
