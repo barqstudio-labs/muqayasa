@@ -10,7 +10,25 @@
     var s = Math.abs(n).toFixed(d);
     var parts = s.split(".");
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    return (n < 0 ? "-" : "") + parts.join(".");
+    var out = (n < 0 ? "\u061C-" : "") + parts.join(".");
+    return out.replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]; })
+              .replace(/,/g, "\u066C").replace(/\./g, "\u066B");
+  }
+
+  var PLURALS = {
+    "شيكارة": ["شيكارة","شيكارتين","شكائر","شيكارة"],
+    "بلاطة": ["بلاطة","بلاطتين","بلاطات","بلاطة"],
+    "طوبة": ["طوبة","طوبتين","طوبات","طوبة"],
+    "عبوة": ["عبوة","عبتين","عبوات","عبوة"]
+  };
+  function un(v, unit) {
+    var f = PLURALS[unit];
+    if (!f) return unit;
+    var n = Math.round(Math.abs(v)) % 100;
+    if (n === 1) return f[0];
+    if (n === 2) return f[1];
+    if (n >= 3 && n <= 10) return f[2];
+    return f[3];
   }
   function num(v, def) {
     var n = parseFloat(v);
@@ -48,7 +66,7 @@
             { label: "حجم المونة الجاف", value: dry, unit: "م³" }
           ],
           totals: { cementBags: ceil(cementKg / 50), sandM3: sandM3 },
-          summary: fmt(ceil(cementKg / 50), 0) + " شيكارة أسمنت + " + fmt(sandM3, 2) + " م³ رمل"
+          summary: fmt(ceil(cementKg / 50), 0) + " " + un(ceil(cementKg / 50), "شيكارة") + " أسمنت + " + fmt(sandM3, 2) + " م³ رمل"
         };
       },
       math: [
@@ -181,7 +199,7 @@
             { label: "حجم المونة المبلول", value: mortarWet, unit: "م³" }
           ],
           totals: { bricks: count, cementBags: ceil(cementKg / 50), sandM3: sandM3 },
-          summary: fmt(count, 0) + " طوبة + " + fmt(ceil(cementKg / 50), 0) + " شيكارة أسمنت"
+          summary: fmt(count, 0) + " " + un(count, "طوبة") + " + " + fmt(ceil(cementKg / 50), 0) + " " + un(ceil(cementKg / 50), "شيكارة") + " أسمنت"
         };
       },
       math: [
@@ -230,7 +248,7 @@
   }
   function rowsOf(o) {
     return o.rows.map(function (r) {
-      return '<div class="res' + (r.key ? " key" : "") + '"><span>' + r.label + "</span><b>" + fq(r.value, r.unit) + (r.unit ? " " + r.unit : "") + "</b></div>";
+      return '<div class="res' + (r.key ? " key" : "") + '"><span>' + r.label + "</span><b>" + fq(r.value, r.unit) + (r.unit ? " " + un(r.value, r.unit) : "") + "</b></div>";
     }).join("");
   }
   function showFieldWarns(k, calc, cl, scroll) {
@@ -334,7 +352,7 @@
     }).join("");
 
     var rowsHTML = out.rows.map(function (r) {
-      return '<div class="res' + (r.key ? " key" : "") + '"><span>' + r.label + "</span><b>" + fq(r.value, r.unit) + (r.unit ? " " + r.unit : "") + "</b></div>";
+      return '<div class="res' + (r.key ? " key" : "") + '"><span>' + r.label + "</span><b>" + fq(r.value, r.unit) + (r.unit ? " " + un(r.value, r.unit) : "") + "</b></div>";
     }).join("");
 
     main.innerHTML =
@@ -370,7 +388,7 @@
         var fresh = calc.compute(cl2.vals);
         var box = main.querySelector(".results");
         box.innerHTML = fresh.rows.map(function (r) {
-          return '<div class="res' + (r.key ? " key" : "") + '"><span>' + r.label + "</span><b>" + fq(r.value, r.unit) + (r.unit ? " " + r.unit : "") + "</b></div>";
+          return '<div class="res' + (r.key ? " key" : "") + '"><span>' + r.label + "</span><b>" + fq(r.value, r.unit) + (r.unit ? " " + un(r.value, r.unit) : "") + "</b></div>";
         }).join("");
         main.dataset.summary = fresh.summary;
       });
@@ -452,7 +470,7 @@
 
     var matHTML = MATERIALS.filter(function (m) { return totals[m.key] !== undefined; }).map(function (m) {
       var v = totals[m.key];
-      return '<div class="res"><span>' + m.label + "</span><b>" + fq(v, m.unit) + " " + m.unit + "</b></div>";
+      return '<div class="res"><span>' + m.label + "</span><b>" + fq(v, m.unit) + " " + un(v, m.unit) + "</b></div>";
     }).join("");
 
     var rowsHTML = items.map(function (it, i) {
@@ -556,7 +574,7 @@
       "<li><b>خصم الفتحات</b> — الفتحات من 0.5 إلى 3 م² تُخصم من وجه واحد (IS 1200 Part 12). الفتحات أقل من 0.5 م² لا تُخصم. الأداة لا تطبّق هذه القاعدة تلقائيًا: أنت تكتب صافي المساحة المخصومة بنفسك.</li>" +
       "<li><b>تغطية الدهان</b> — نموذجي 10–12 م²/لتر للوجه، يختلف حسب الماركة والسطح (مرجع إرشادي بريطاني، مش بيانات سوق مصري).</li>" +
       "<li><b>لاصق البلاط</b> — 3.1–3.3 كجم/م² لمشط 6 مم، 5–6 كجم/م² للمقاسات الكبيرة (Laticrete DS-408). الافتراضي التلقائي منتصف المدى المناسب لمقاس البلاط.</li>" +
-      "<li><b>الأرقام</b> — الأداة تعرض الأرقام بالأرقام اللاتينية (0-9) في كل الشاشات والملفات المصدّرة، لتتوافق مع Excel والطباعة.</li><li><b>افتراضات بدون مصدر</b> — ترويبة 0.5 كجم/م²، برايمر 10 م²/لتر، عبوة دهان 9 لتر، شيكارة لاصق 20 كجم، شيكارة أسمنت 50 كجم، ومونة المباني 1:4. كلها قابلة للتعديل (أو مكتوبة في الشاشة) وراجعها مع المورد.</li><li><b>الأسعار</b> — مش موجودة. الأداة بتحسب كميات، والسعر بيتحدد من السوق وقت الشراء.</li>" +
+      "<li><b>الأرقام</b> — الأداة تعرض الأرقام بالعربي-هندي (٠-٩) على الشاشة، والملفات المصدّرة (CSV) بالأرقام اللاتينية لتتوافق مع Excel والطباعة.</li><li><b>افتراضات بدون مصدر</b> — ترويبة 0.5 كجم/م²، برايمر 10 م²/لتر، عبوة دهان 9 لتر، شيكارة لاصق 20 كجم، شيكارة أسمنت 50 كجم، ومونة المباني 1:4. كلها قابلة للتعديل (أو مكتوبة في الشاشة) وراجعها مع المورد.</li><li><b>الأسعار</b> — مش موجودة. الأداة بتحسب كميات، والسعر بيتحدد من السوق وقت الشراء.</li>" +
       "</ul></section>" + blocks;
   }
 
