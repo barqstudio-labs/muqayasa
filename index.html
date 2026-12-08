@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>مقايسة — حاسبة كميات التشطيب</title>
 <meta name="description" content="احسب كميات التشطيب بدقة: محارة، دهان، بلاط، ومباني طوب. معادلات موثّقة وقابلة للتعديل، حفظ مشاريع، وتصدير مقايسة. يعمل بدون إنترنت." />
-<meta name="theme-color" content="#12263A" />
+<meta name="theme-color" content="#a03f3c" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEVElEQVR4nO3dzW0TURSG4XHElg0VsKIIhEQHlMCSwighHSChFJEVFWSTAsICHEhixzOeGd8593ueHQg5I/m8986PHXZDQ+8+fHxo+fPZhrvbm12rn32xH2zYmeJSUaz6Qww9S1gzhlVe2OCzhjVCWPQFDT6XsGQIi7yQwaeFJUK4mvsChp9Wlpi9WQEYflqbO4NnbSEGny0655Ro8g5g+Nmqc2ZzUgCGn62bOqOjAzD8VDFlVkcFYPipZuzMngzA8FPVmNmd/RwAKns1AKs/1Z2a4aMBGH568dosHwzA8NObYzPtGoBoLwKw+tOrQ7NtByDakwCs/vTu+YzbAYj2GIDVnxT/z7odgGgCINrVMDj9Ic9+5u0ARBMA0QRANAEQbecCmGR2AKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKK9aX0AS/j1/XPrQ4j1/uuP1ocwS+mPQxv87agaQskADP52VQuh3DWA4d+2au9PuQBgSaUCqLa6pKr0PpUKAJZWJoBKqwp13q8yAcAaungQtlftFlxlVVb4U+wARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQrasvxEzVy5c6lpD6ZSI7ANEEQDQBEE0ARBMA0QRANAEQTQBEi34Qlvrwh3/sAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANGiPw5d6fcC+ej2OuwARBMA0QRANAEQTQBEEwDRBEA0ARAt+kGYh0vYAYgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKJFfxy60u8FmspHvcexAxBNAEQTANEEQDQBEC36LhCHXX+6f/LnLz/fNjqS9QmAR88H//nf9xiCUyCGYTg+/FP/TTXRO4CHRX9MGezrT/dd7QR2AKIJINw5pzU9nQoJgGgCIJoAiCaAcOfc0XEXCDohACat6D2t/sMgAP4aM9i9Df8whD8J5qn9gPswXFE9f8e3pV/fWh/BepwCEa1MAD64VkuV96tMALCGUgFUWVXSVXqfSgUASysXQKXVJVG192f37sPHh9YHcS63Pbej2uDvlQ5gTwjtVB38vS4CgHOVuwaAJQmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiHZ1d3uza30Q0MLd7c3ODkA0ARBNAEQTANGuhuHPxUDrA4FL2s+8HYBoAiDaYwBOg0jx/6zbAYj2JAC7AL17PuN2AKK9CMAuQK8OzbYdgGgHA7AL0JtjM310BxABvXhtll89BRIB1Z2aYdcARDsZgF2AqsbM7qgdQARUM3ZmR58CiYAqpszqpGsAEbB1U2d08kWwCNiqc2Zz1jD7/8XYgjmL8qzboHYDWps7g7OfA4iAVpaYvUWH1ykRl7DkorvK6i0E1rDG2caqpy9CYAlrnmZf7PxdDExxqWvLphewomAY2t5I+Q02oQY8IKWXOwAAAABJRU5ErkJggg==" />
@@ -18,7 +19,21 @@
 <header class="topbar">
   <div class="brand">
     <span class="mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="28" height="28"><rect x="3" y="4" width="26" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11h16M8 16h10M8 21h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="40" height="40" role="img" aria-label="مقايسة">
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a03f3c"/>
+      <stop offset="1" stop-color="#76000d"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="9" fill="url(#t)"/>
+  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 16) scale(0.87) translate(-16 -16)">
+    <rect x="5.8" y="16.6" width="4.8" height="9.2" rx="1.7" fill="#fff" stroke="none"/>
+    <rect x="13.6" y="11.4" width="4.8" height="14.4" rx="1.7" fill="#fff" stroke="none"/>
+    <rect x="21.4" y="6.2" width="4.8" height="19.6" rx="1.7" fill="#5a0005" stroke="none"/>
+
+  </g>
+</svg>
     </span>
     <div>
       <h1>مقايسة</h1>
