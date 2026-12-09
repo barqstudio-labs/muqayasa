@@ -4,6 +4,22 @@
 
   var STORE_KEY = "muqayasa.v1";
 
+  function arNum(v) {
+    return String(v).replace(/[0-9]/g, function (d) {
+      return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d];
+    });
+  }
+  function boqCount(n) {
+    if (n === 1) return "بند واحد";
+    if (n === 2) return "بندان";
+    if (n >= 3 && n <= 10) return arNum(n) + " بنود";
+    return arNum(n) + " بندًا";
+  }
+  function roundInput(v) {
+    if (typeof v !== "number" || !isFinite(v)) return v;
+    return Math.round(v * 10000) / 10000;
+  }
+
   function fmt(n, d) {
     if (n === null || n === undefined || isNaN(n)) return "—";
     d = d === undefined ? 2 : d;
@@ -11,8 +27,7 @@
     var parts = s.split(".");
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     var out = (n < 0 ? "\u061C-" : "") + parts.join(".");
-    return out.replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]; })
-              .replace(/,/g, "\u066C").replace(/\./g, "\u066B");
+    return arNum(out).replace(/,/g, "\u066C").replace(/\./g, "\u066B");
   }
 
   var PLURALS = {
@@ -244,7 +259,7 @@
   }
   function localDate() {
     var d = new Date();
-    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    return arNum(d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2));
   }
   function rowsOf(o) {
     return o.rows.map(function (r) {
@@ -347,7 +362,7 @@
 
     var fieldsHTML = calc.fields.map(function (f) {
       return '<div class="field"><label for="f-' + k + "-" + f.k + '">' + f.label + "</label>" +
-        '<input id="f-' + k + "-" + f.k + '" data-field="' + f.k + '" type="number" inputmode="decimal" step="' + (f.step || 1) + '" min="' + (LIMITS[k][f.k] || A)[0] + '" max="' + (LIMITS[k][f.k] || A)[1] + '"' + (f.placeholder ? ' placeholder="' + f.placeholder + '"' : "") + ' value="' + vals[f.k] + '" />' +
+        '<input id="f-' + k + "-" + f.k + '" data-field="' + f.k + '" type="number" inputmode="decimal" step="' + (f.step || 1) + '" min="' + (LIMITS[k][f.k] || A)[0] + '" max="' + (LIMITS[k][f.k] || A)[1] + '"' + (f.placeholder ? ' placeholder="' + f.placeholder + '"' : "") + ' value="' + roundInput(vals[f.k]) + '" />' +
         (f.note ? "<small>" + f.note + "</small>" : "") + '<div class="fwarn" id="fw-' + k + "-" + f.k + '" role="alert">' + (cl.byField[f.k] ? "⚠ " + cl.byField[f.k] : "") + "</div></div>";
     }).join("");
 
@@ -474,7 +489,7 @@
     }).join("");
 
     var rowsHTML = items.map(function (it, i) {
-      return "<tr><td>" + (i + 1) + "</td><td><b>" + it.typeName + "</b><br/><small>" + it.summary + "</small></td>" +
+      return "<tr><td>" + arNum(i + 1) + "</td><td><b>" + it.typeName + "</b><br/><small>" + it.summary + "</small></td>" +
         "<td>" + describe(it) + "</td>" +
         '<td><button class="item-del" data-del="' + it.id + '">حذف</button></td></tr>';
     }).join("");
@@ -482,7 +497,7 @@
     main.innerHTML =
       '<div class="grid">' +
         '<section class="card"><h2>بنود المقايسة</h2>' +
-          '<p class="hint">' + items.length + " بند</p>" +
+          '<p class="hint">' + boqCount(items.length) + "</p>" +
           "<table><thead><tr><th>#</th><th>البند</th><th>المدخلات</th><th></th></tr></thead><tbody>" + rowsHTML + "</tbody></table>" +
           '<div class="btn-row"><button class="btn btn-primary" id="exportCsv">تصدير CSV</button>' +
           '<button class="btn btn-ghost" id="printBoq">طباعة / PDF</button>' +
@@ -520,7 +535,7 @@
   function describe(it) {
     return Object.keys(it.inputs).map(function (k) {
       var f = CALCS[it.type].fields.filter(function (x) { return x.k === k; })[0];
-      return (f ? f.label.replace(/\s*\(.*\)$/, "") : k) + ": " + it.inputs[k];
+      return (f ? f.label.replace(/\s*\(.*\)$/, "") : k) + ": " + arNum(it.inputs[k]);
     }).join(" · ");
   }
 
