@@ -1,0 +1,22 @@
+مقايَسة (Muqayasa) — إشعار المصادر
+=====================================
+
+كود هذا التطبيق أصلي بالكامل، مكتوب خصيصًا له، ولا يحتوي على أي كود مكتبات خارجية مضمّن.
+
+مكوّن خارجي مضمّن:
+  خط Readex Pro
+    الملف: مضمّن داخل styles.css كـbase64 (woff2)
+    المؤلف: The Readex Pro Project Authors
+    المصدر: https://github.com/ThomasJockin/readexpro
+    الرخصة: SIL Open Font License 1.1 — النص الكامل في OFL-ReadexPro.txt
+    التعديلات: لا شيء. الخط مضمّن كما هو.
+
+ملاحظة: ملف fonts/OFL-Cairo.txt محفوظ من نسخة سابقة. خط Cairo غير مضمّن في الحزمة
+المنشورة — الخطوط المستخدمة فعليًا هي Readex Pro (أعلاه) ثم خطوط النظام.
+
+ما هو جزء من المشروع (رخصة MIT — النص الكامل في LICENSE):
+  - index.html و styles.css: الواجهة العربية RTL.
+  - app.js: محرك الحساب والمعادلات والتصدير.
+  - manifest.webmanifest و sw.js و الأيقونات: دعم PWA والعمل بدون إنترنت.
+
+كل الحقوق محفوظة لأصحابها. كود التطبيق © Muqayasa contributors.
