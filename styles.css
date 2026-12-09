@@ -5,7 +5,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 :root{
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;
   --paper:#faf7f2; --paper-2:#f2ece2; --card:#fffdfa; --card-2:#f6f1e8;
-  --ink:#1d1a16; --ink-soft:#5b5348; --ink-3:#8a8072;
+  --ink:#1d1a16; --ink-soft:#5b5348; --ink-3:#6b6257;
   --line:#e4dbcd; --line-strong:#d3c7b5;
   --accent:#a03f3c; --accent-deep:#76000d; --accent-soft:#f7e9e6; --accent-line:#e8c9c4;
   --danger:#b3261e; --danger-soft:#fbeae7; --warn:#8a5300; --warn-soft:#fdf1dc; --warn-line:#ecd3a6;
@@ -282,4 +282,4 @@ tbody tr:hover{background:var(--card-2)}
   .btn-primary{color:#1a1512}
   .mark svg{border-radius:12px}
   .toast{background:var(--card-2); color:var(--ink); border:1px solid var(--line)}
-}
+  }
