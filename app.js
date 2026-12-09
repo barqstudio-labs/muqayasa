@@ -419,7 +419,7 @@
           state.inputs[k] = vals;
           persist();
           var w = document.getElementById("fw-" + k + "-" + key);
-          w.textContent = (String(inp.dataset.was || "").trim() === "" ? "⚠ أدخل قيمة. رجعنا القيمة " + c3.vals[key] + "." : "⚠ تم تعديل القيمة إلى " + c3.vals[key] + " لأنها خارج المدى المسموح.");
+          w.textContent = (String(inp.dataset.was || "").trim() === "" ? "⚠ أدخل قيمة. رجعنا القيمة " + arNum(c3.vals[key]) + "." : "⚠ تم تعديل القيمة إلى " + arNum(c3.vals[key]) + " لأنها خارج المدى المسموح.");
           inp.classList.add("bad");
           w.scrollIntoView({ block: "center", behavior: "smooth" });
           var fresh2 = calc.compute(clampVals(k, vals).vals);
